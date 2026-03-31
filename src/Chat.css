@@ -1,0 +1,17 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  height: 80vh;
+  margin: 0 auto;
+  border: 1px solid #2a2a4a;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0b0c15 0%, #141624 100%);
+  box-shadow: 0 10px 30px rgba(0, 180, 255, 0.2);
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #e0e0ff;
+}
