@@ -1,6 +1,7 @@
 import { supabase } from "./supabase";
 import { useState } from "react";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Users.css";
 
 export default function Users() {
@@ -16,7 +17,7 @@ export default function Users() {
 
       const { data } = await supabase
         .from("profiles")
-        .select("experience, email, level");
+        .select("id, experience, email, level");
 
       setUsers(data); //отправляю в users
 
@@ -36,9 +37,11 @@ export default function Users() {
           {users.map((user) => {
             return (
               <li className="user-info">
-                <h3 className="user-email">{user.email}</h3>
-                <p className="user-level">LVL {user.level}</p>
-                <p className="user-exp">EXP {user.experience}</p>
+                <Link to={`/chat/${user.id}`}>
+                  <h3 className="user-email">{user.email}</h3>
+                  <p className="user-level">LVL {user.level}</p>
+                  <p className="user-exp">EXP {user.experience}</p>
+                </Link>
               </li>
             );
           })}
@@ -48,3 +51,8 @@ export default function Users() {
   );
 }
 
+// 1 LVL 0-50 exp
+// 2 LVL 50-100 exp
+// 3 LVL 100-150 exp
+// 4 LVL 150-200 exp
+// 5 LVL 200-250 exp
